@@ -1,8 +1,88 @@
 # 我的荒野放置求生记
-![游戏截图](https://i.miji.bid/2025/04/04/0917160f7f1173616432b3dfab50fc85.png)
 
 ## 项目简介
 基于Vue3 + Pinia构建的生存模拟游戏，玩家需要在荒野中收集资源、建造设施、研究科技并应对天气变化。游戏包含完整的资源管理系统、技能成长系统和动态天气系统。
+
+## 镜像优化
+
+> 只有这一部分是我添加的内容。
+
+- 原项目地址
+  - 官网 https://idle-wild-my-survival-saga.wenzi.games/
+  - GitHub仓库 https://github.com/setube/idle-wild-my-survival-saga
+- 我汉化和构建docker镜像的仓库
+  - GitHub仓库 https://github.com/Firfr/wdhyfzqsrj
+  - Gitee仓库 https://gitee.com/firfe/wdhyfzqsrj
+
+如果镜像拉取失败，请B站发私信，或提issues，华为云上的镜像仓库默认推送的镜像不是公开的，有可能是我忘记设置公开了。
+
+当前制作镜像版本(或截止更新日期)：1.0.8.7
+
+原项目docker镜像太大，有大约440M左右，我优化docker镜像，最终镜像小于2M。
+
+欢迎关注我B站账号 [秦曱凧](https://space.bilibili.com/17547201) (读作 qín yuē zhēng)  
+
+有需要帮忙部署这个项目的朋友,一杯奶茶,即可程远程帮你部署，需要可联系。  
+微信号 `E-0_0-`  
+闲鱼搜索用户 `明月人间`  
+或者邮箱 `firfe163@163.com`  
+如果这个项目有帮到你。欢迎start。
+
+有其他的项目的汉化需求，欢迎提issue。或其他方式联系通知。
+
+### 镜像
+
+从阿里云或华为云镜像仓库拉取镜像，注意填写镜像标签，镜像仓库中没有`latest`标签
+
+容器内部端口`5151`，可通过设置启动参数的值来指定监听端口。
+
+- AMD64镜像
+  ```bash
+  swr.cn-north-4.myhuaweicloud.com/firfe/wdhyfzqsrj:1.0.8.7
+  ```
+- ARM64镜像
+  ```bash
+  swr.cn-north-4.myhuaweicloud.com/firfe/wdhyfzqsrj:1.0.8.7-arm64
+  ```
+
+### docker run 命令部署
+
+```bash
+docker run -d \
+--name wdhyfzqsrj \
+--network bridge \
+--restart always \
+--log-opt max-size=1m \
+--log-opt max-file=1 \
+-p 5151:5151 \
+swr.cn-north-4.myhuaweicloud.com/firfe/wdhyfzqsrj:1.0.8.7
+```
+在命令最后追加`-p 端口`自定义端口
+
+### compose 文件部署 👍推荐
+
+```yaml
+#version: '3'
+name: wdhyfzqsrj
+services:
+  wdhyfzqsrj:
+    container_name: wdhyfzqsrj
+    image: swr.cn-north-4.myhuaweicloud.com/firfe/wdhyfzqsrj:1.0.8.7
+    network_mode: bridge
+    restart: always
+    logging:
+      options:
+        max-size: 1m
+        max-file: '1'
+    ports:
+      - 5151:5151
+    # 指定端口
+    # command: ["-p", "自定义端口"] 
+```
+
+### 效果截图
+
+![游戏画面](图片/游戏画面.png)
 
 ## 功能特性
 - 🏡 建筑系统：建造/升级庇护所、仓库、工作坊等设施
